@@ -1,12 +1,29 @@
 // Split a bill between people.
 // Amounts are handled in integer cents to avoid floating point errors.
 
+const CURRENCY_SYMBOLS = {
+  USD: "$",
+  EUR: "€",
+  GBP: "£",
+  JPY: "¥",
+  CHF: "CHF",
+  CAD: "C$",
+  AUD: "A$",
+  INR: "₹",
+  CNY: "¥",
+};
+
 export function toCents(amount) {
   return Math.round(Number(amount) * 100);
 }
 
-export function fromCents(cents) {
-  return (cents / 100).toFixed(2);
+export function getCurrencySymbol(code) {
+  return CURRENCY_SYMBOLS[code] || code;
+}
+
+export function fromCents(cents, currencyCode = "USD") {
+  const symbol = getCurrencySymbol(currencyCode);
+  return `${symbol}${(cents / 100).toFixed(2)}`;
 }
 
 /**
