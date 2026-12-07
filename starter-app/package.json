@@ -1,0 +1,14 @@
+{
+  "name": "expense-splitter",
+  "version": "1.0.0",
+  "description": "Tiny CLI that splits a bill between friends. Training playground for AI agents.",
+  "type": "module",
+  "bin": { "split": "src/cli.js" },
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/cli.js",
+    "report": "node src/report.js"
+  },
+  "engines": { "node": ">=22" },
+  "license": "MIT"
+}
