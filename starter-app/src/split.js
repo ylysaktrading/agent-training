@@ -38,7 +38,11 @@ export function splitBill(totalCents, people) {
     throw new Error("need at least one person");
   }
   const share = Math.floor(totalCents / people.length);
-  return people.map((name) => ({ name, cents: share }));
+  const remainder = totalCents % people.length;
+  return people.map((name, i) => ({
+    name,
+    cents: share + (i < remainder ? 1 : 0)
+  }));
 }
 
 /** Add a percentage tip (e.g. 15) to an amount in cents. */
